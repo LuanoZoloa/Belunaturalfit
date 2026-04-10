@@ -3,508 +3,364 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Belén Pelaez — Personal trainer y instructora de G.A.P. Planes de entrenamiento online y presencial para mujeres con seguimiento real y resultados concretos.">
 <title>Belén Pelaez — Personal Trainer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* ─── TOKENS ─────────────────────────────────── */
-:root {
-  --bg:       #FDFCF8;
-  --cream:    #F3EDE0;
-  --cream2:   #EDE3CF;
-  --white:    #FFFFFF;
-  --brown:    #6B3E1E;
-  --brown-m:  #9A6240;
-  --brown-lt: rgba(107,62,30,0.08);
-  --yellow:   #D4A843;
-  --yellow-lt:rgba(212,168,67,0.12);
-  --celeste:  #6BAFC0;
-  --cel-lt:   rgba(107,175,192,0.12);
-  --ink:      #1A1714;
-  --ink-m:    #3D3730;
-  --muted:    #8C826E;
-  --muted2:   #C4BAA8;
-  --line:     rgba(107,62,30,0.1);
-  --max: 1080px;
-  --e: cubic-bezier(.25,.46,.45,.94);
+:root{
+  --bg:#FDFCF8;--cream:#F2EBD9;--cream2:#E8DEC8;--white:#FFFFFF;
+  --br:#5C3317;--br-m:#8A5C36;--br-lt:rgba(92,51,23,.07);--br-line:rgba(92,51,23,.12);
+  --yl:#C99A2E;--yl-lt:rgba(201,154,46,.11);
+  --cl:#5B9EAD;--cl-lt:rgba(91,158,173,.1);
+  --ink:#18150F;--ink-m:#38301F;--mu:#7A7060;--mu2:#B8AD99;
+  --line:rgba(92,51,23,.09);--ease:cubic-bezier(.22,1,.36,1);--max:1080px;
 }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{border:none;background:none;cursor:pointer;font-family:inherit}
+.W{max-width:var(--max);margin:0 auto;padding:0 44px}
 
-/* ─── BASE ───────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
-  font-weight: 400;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-a { color: inherit; text-decoration: none; }
-ul { list-style: none; }
-button { border: none; background: none; cursor: pointer; font-family: inherit; }
+[data-r]{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+[data-r="l"]{transform:translateX(-22px)}
+[data-r="s"]{transform:scale(.97);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-r].on{opacity:1;transform:none}
 
-/* ─── LAYOUT ─────────────────────────────────── */
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:18px 0;transition:background .4s,border-color .4s,padding .35s;border-bottom:1px solid transparent}
+#nav.stuck{background:rgba(253,252,248,.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-color:var(--line);padding:12px 0}
+.nav-i{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.nav-logo{font-family:'Montserrat',sans-serif;font-weight:700;font-size:15px;color:var(--ink)}
+.nav-logo span{color:var(--br);font-weight:400}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1;justify-content:center}
+.nav-links a{font-size:12.5px;font-weight:500;color:var(--mu);padding:7px 13px;border-radius:100px;transition:color .2s,background .2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.active{color:var(--br);background:var(--br-lt)}
+.nav-links .badge{color:var(--cl);background:var(--cl-lt)}
+.nav-links .badge:hover{background:rgba(91,158,173,.18);color:#3A7F8E}
+.nav-r{display:flex;align-items:center;gap:8px}
+.nav-ig{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--mu);padding:7px 13px;border-radius:100px;border:1px solid var(--line);transition:border-color .2s,color .2s;white-space:nowrap}
+.nav-ig:hover{border-color:var(--br-m);color:var(--br)}
+.nav-ig svg{width:13px;height:13px}
+.nav-wa{display:inline-flex;align-items:center;gap:7px;background:var(--br);color:#fff;font-size:12px;font-weight:600;letter-spacing:.03em;padding:9px 18px;border-radius:100px;transition:background .2s,transform .2s;white-space:nowrap}
+.nav-wa:hover{background:var(--br-m);transform:translateY(-1px)}
+.nav-wa svg{width:14px;height:14px}
+.ham{display:none;flex-direction:column;gap:5px;padding:4px}
+.ham span{width:21px;height:1.5px;background:var(--ink);border-radius:2px}
+.mob{display:none;position:fixed;inset:0;z-index:199;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.mob.open{display:flex}
+.mob-x{position:absolute;top:22px;right:28px;font-size:24px;color:var(--mu);cursor:pointer}
+.mob a{font-family:'Montserrat',sans-serif;font-size:26px;font-weight:600;color:var(--ink)}
+.mob a:hover{color:var(--br)}
 
-/* ─── REVEAL ─────────────────────────────────── */
-.r  { opacity:0; transform:translateY(24px); transition:opacity .8s var(--e),transform .8s var(--e); }
-.rl { opacity:0; transform:translateX(-24px); transition:opacity .8s var(--e),transform .8s var(--e); }
-.rr { opacity:0; transform:translateX(24px);  transition:opacity .8s var(--e),transform .8s var(--e); }
-.rf { opacity:0; transition:opacity .9s var(--e); }
-.on { opacity:1; transform:none; }
+/* HERO */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:90px;position:relative;overflow:hidden}
+.hero-glow{position:absolute;inset:0;pointer-events:none}
+.glow-a{position:absolute;top:-120px;right:-100px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(201,154,46,.14) 0%,transparent 70%);filter:blur(60px)}
+.glow-b{position:absolute;bottom:-140px;left:-80px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(91,158,173,.1) 0%,transparent 70%);filter:blur(60px)}
+.hero-body{position:relative;z-index:1;padding-bottom:88px}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;color:var(--br-m);letter-spacing:.16em;text-transform:uppercase;margin-bottom:28px;opacity:.85}
+.hero-kicker::before{content:'';width:24px;height:1px;background:var(--br-m)}
+.hero-h1{font-family:'Montserrat',sans-serif;font-size:clamp(14px,1.4vw,17px);font-weight:500;color:var(--mu);margin-bottom:14px}
+.hero-headline{font-family:'Montserrat',sans-serif;font-size:clamp(48px,8.5vw,116px);font-weight:800;line-height:.95;letter-spacing:-.04em;color:var(--ink);margin-bottom:32px}
+.hero-headline em{font-style:normal;font-weight:300;color:var(--br);letter-spacing:-.02em}
+.hero-sub{font-size:clamp(15px,1.5vw,17px);font-weight:300;color:var(--mu);max-width:500px;line-height:1.72;margin-bottom:44px}
+.hero-sub strong{color:var(--ink-m);font-weight:500}
+.hero-ctas{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:64px}
+.btn-primary{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:16px 28px;border-radius:100px;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(24,21,15,.2)}
+.btn-primary:hover{background:var(--ink-m);transform:translateY(-2px);box-shadow:0 8px 28px rgba(24,21,15,.25)}
+.btn-primary svg{width:16px;height:16px}
+.btn-ghost{display:inline-flex;align-items:center;gap:7px;color:var(--mu);font-size:13px;font-weight:500;padding:16px 0;transition:color .2s}
+.btn-ghost:hover{color:var(--br)}
+.btn-ghost svg{width:13px;height:13px}
+.hero-stats{display:flex;gap:0;border-top:1px solid var(--line);padding-top:32px}
+.h-stat{flex:1;padding-right:36px;border-right:1px solid var(--line);margin-right:36px}
+.h-stat:last-child{border-right:none;margin-right:0;padding-right:0}
+.h-stat-n{font-family:'Montserrat',sans-serif;font-size:clamp(28px,3.5vw,44px);font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.03em}
+.h-stat-n span{color:var(--br)}
+.h-stat-l{font-size:13px;color:var(--mu);font-weight:400;margin-top:4px}
 
-/* ─── NAV ────────────────────────────────────── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  padding: 20px 0;
-  transition: background .4s, border-color .4s, padding .4s;
-  border-bottom: 1px solid transparent;
-}
-nav.scrolled {
-  background: rgba(253,252,248,.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-color: var(--line);
-  padding: 14px 0;
-}
-.nav-inner {
-  display: flex; align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-.nav-brand {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 17px; font-weight: 400;
-  color: var(--ink); letter-spacing: .01em;
-  white-space: nowrap;
-}
-.nav-brand em { font-style: normal; font-weight: 700; color: var(--brown); }
-.nav-links {
-  display: flex; align-items: center; gap: 4px;
-  flex: 1; justify-content: center;
-}
-.nav-links a {
-  font-size: 13px; font-weight: 500; color: var(--muted);
-  padding: 7px 14px; border-radius: 100px;
-  transition: color .2s, background .2s;
-  white-space: nowrap;
-}
-.nav-links a:hover { color: var(--brown); background: var(--brown-lt); }
-.nav-links a.active { color: var(--brown); }
-.nav-links a.nav-prog {
-  color: var(--celeste);
-  background: var(--cel-lt);
-  border-radius: 100px;
-  font-weight: 500;
-}
-.nav-links a.nav-prog:hover { background: rgba(107,175,192,.2); color: #4A9BAB; }
-.nav-right { display: flex; align-items: center; gap: 8px; }
-.nav-ig {
-  display: inline-flex; align-items: center; gap: 7px;
-  font-size: 12px; font-weight: 500; color: var(--muted);
-  padding: 7px 14px; border-radius: 100px;
-  border: 1px solid var(--line);
-  transition: border-color .2s, color .2s;
-  white-space: nowrap;
-}
-.nav-ig:hover { border-color: var(--brown-m); color: var(--brown); }
-.nav-ig svg { width: 14px; height: 14px; }
-.nav-cta-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--brown); color: #fff;
-  font-size: 12px; font-weight: 600; letter-spacing: .03em;
-  padding: 8px 18px; border-radius: 100px;
-  transition: background .2s, transform .2s;
-  white-space: nowrap;
-}
-.nav-cta-btn:hover { background: var(--brown-m); transform: translateY(-1px); }
-.nav-cta-btn svg { width: 14px; height: 14px; }
-.ham { display: none; flex-direction: column; gap: 5px; padding: 4px; }
-.ham span { width: 22px; height: 1.5px; background: var(--ink); border-radius: 2px; transition: all .3s; }
-.mob-overlay {
-  display: none; position: fixed; inset: 0; z-index: 99;
-  background: var(--bg); flex-direction: column;
-  align-items: center; justify-content: center; gap: 28px;
-}
-.mob-overlay.open { display: flex; }
-.mob-close { position: absolute; top: 24px; right: 28px; font-size: 24px; color: var(--muted); cursor: pointer; }
-.mob-overlay a { font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 300; color: var(--ink); }
-.mob-overlay a:hover { color: var(--brown); }
+/* PROOF STRIP */
+#proof{background:var(--ink);padding:22px 0}
+.proof-i{display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.proof-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:rgba(255,255,255,.6)}
+.proof-item strong{color:#fff;font-family:'Montserrat',sans-serif}
+.proof-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.2)}
 
-/* ─── HERO ───────────────────────────────────── */
-#hero {
-  min-height: 100svh;
-  display: flex; flex-direction: column;
-  justify-content: flex-end;
-  padding-top: 100px;
-  position: relative; overflow: hidden;
-}
-.hero-bg-orbs { position: absolute; inset: 0; pointer-events: none; }
-.orb { position: absolute; border-radius: 50%; filter: blur(80px); }
-.orb-1 { width: 500px; height: 500px; top: -100px; right: -80px; background: rgba(212,168,67,.13); }
-.orb-2 { width: 380px; height: 380px; bottom: -100px; left: -60px; background: rgba(107,175,192,.1); }
-.orb-3 { width: 280px; height: 280px; top: 40%; left: 35%; background: rgba(107,62,30,.06); }
-.hero-content { position: relative; z-index: 1; padding-bottom: 80px; }
-.hero-tag {
-  display: inline-flex; align-items: center; gap: 8px;
-  font-size: 11px; font-weight: 600; color: var(--brown-m);
-  letter-spacing: .14em; text-transform: uppercase;
-  margin-bottom: 32px; opacity: .8;
-}
-.hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--brown-m); }
-.hero-name {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(68px, 11vw, 148px);
-  font-weight: 300; line-height: .92;
-  letter-spacing: -.03em; color: var(--ink);
-}
-.hero-name em { font-style: italic; font-weight: 600; color: var(--brown); }
-.hero-role-row {
-  display: flex; align-items: flex-end; gap: 0;
-  margin-top: 24px; border-top: 1px solid var(--line); padding-top: 24px;
-}
-.hero-role-text {
-  flex: 1; font-size: clamp(15px, 1.4vw, 18px);
-  font-weight: 300; color: var(--muted); line-height: 1.5;
-}
-.hero-role-text strong { color: var(--ink-m); font-weight: 500; }
-.hero-role-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
-.hero-stat { font-family: 'Montserrat', sans-serif; font-size: 13px; color: var(--muted); display: flex; align-items: baseline; gap: 4px; }
-.hero-stat strong { font-size: 28px; font-weight: 800; color: var(--brown); line-height: 1; }
-.hero-cta-row { display: flex; align-items: center; gap: 14px; margin-top: 36px; }
-.btn-solid {
-  display: inline-flex; align-items: center; gap: 9px;
-  background: var(--ink); color: #fff;
-  font-size: 13px; font-weight: 500; letter-spacing: .02em;
-  padding: 14px 24px; border-radius: 100px;
-  transition: background .2s, transform .2s;
-}
-.btn-solid:hover { background: var(--ink-m); transform: translateY(-2px); }
-.btn-solid svg { width: 16px; height: 16px; }
-.btn-line {
-  display: inline-flex; align-items: center; gap: 8px;
-  color: var(--muted); font-size: 13px; font-weight: 500; padding: 14px 0;
-  transition: color .2s;
-}
-.btn-line:hover { color: var(--brown); }
-.btn-line svg { width: 14px; height: 14px; }
-.hero-scroll {
-  position: absolute; bottom: 28px; right: 40px;
-  display: flex; align-items: center; gap: 10px;
-  font-size: 11px; color: var(--muted2); letter-spacing: .1em; text-transform: uppercase;
-  animation: float 3s ease-in-out infinite;
-}
-@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
-.hero-scroll svg { width: 16px; height: 16px; }
+.div{height:1px;background:var(--line)}
 
-/* ─── DIVIDER ────────────────────────────────── */
-.divider { height: 1px; background: var(--line); }
-.section-label {
-  display: flex; align-items: center; gap: 12px;
-  font-size: 10px; font-weight: 600; color: var(--muted2);
-  letter-spacing: .18em; text-transform: uppercase; margin-bottom: 56px;
-}
-.section-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+/* SOBRE */
+#sobre{padding:120px 0}
+.sobre-g{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
+.sobre-img-w{position:relative}
+.sobre-img{width:100%;aspect-ratio:4/5;border-radius:2px 48px 2px 48px;background:var(--cream);overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--line)}
+.sobre-img svg{width:48px;height:48px;opacity:.2;color:var(--br)}
+.sobre-img img{width:100%;height:100%;object-fit:cover;display:block}
+.sobre-chip{position:absolute;bottom:32px;right:-24px;background:var(--br);padding:20px 24px;border-radius:4px;box-shadow:0 20px 48px rgba(92,51,23,.28)}
+.sobre-chip-n{font-family:'Montserrat',sans-serif;font-size:34px;font-weight:800;color:#fff;line-height:1;letter-spacing:-.03em}
+.sobre-chip-l{font-size:11px;color:rgba(255,255,255,.6);margin-top:4px;font-weight:500}
+.sobre-ig-tag{position:absolute;top:24px;left:-24px;background:var(--white);border:1px solid var(--line);border-radius:100px;padding:10px 16px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 28px rgba(0,0,0,.07)}
+.sobre-ig-tag span{font-size:12px;font-weight:700;color:var(--ink-m);font-family:'Montserrat',sans-serif}
+.sobre-ig-tag svg{width:14px;height:14px;color:var(--br)}
+.sobre-eyebrow{font-size:11px;font-weight:700;color:var(--br);letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:20px}
+.sobre-name{font-family:'Montserrat',sans-serif;font-size:clamp(36px,4vw,56px);font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:.95;margin-bottom:6px}
+.sobre-role{font-size:14px;font-weight:500;color:var(--br-m);letter-spacing:.06em;text-transform:uppercase;margin-bottom:32px}
+.sobre-bio{font-size:16px;font-weight:300;color:var(--mu);line-height:1.82;margin-bottom:36px}
+.sobre-bio strong{color:var(--ink-m);font-weight:600}
+.sobre-creds{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.sobre-cred{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mu);font-weight:400;padding:14px 0;border-bottom:1px solid var(--line)}
+.sobre-cred-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sobre-cred-dot.br{background:var(--br)}
+.sobre-cred-dot.yl{background:var(--yl)}
+.sobre-cred-dot.cl{background:var(--cl)}
 
-/* ─── SOBRE MÍ ───────────────────────────────── */
-#sobre { padding: 110px 0; }
-.sobre-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 80px; align-items: start; }
-.sobre-photo-wrap { position: relative; }
-.sobre-photo {
-  width: 100%; aspect-ratio: 3/4;
-  border-radius: 4px 60px 4px 60px;
-  background: var(--cream); overflow: hidden;
-  display: flex; align-items: center; justify-content: center;
-  border: 1px solid var(--line);
-}
-.sobre-photo svg { width: 52px; height: 52px; opacity: .2; color: var(--brown); }
-.sobre-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sobre-num {
-  position: absolute; bottom: 40px; right: -20px;
-  background: var(--brown); padding: 20px 26px; border-radius: 4px;
-  box-shadow: 0 16px 48px rgba(107,62,30,.25);
-}
-.sobre-num-big { font-family: 'Montserrat', sans-serif; font-size: 36px; font-weight: 800; color: #fff; line-height: 1; }
-.sobre-num-label { font-size: 11px; color: rgba(255,255,255,.65); margin-top: 4px; font-weight: 400; }
-.sobre-ig-pill {
-  position: absolute; top: 28px; left: -20px;
-  background: var(--white); border: 1px solid var(--line);
-  border-radius: 100px; padding: 10px 16px;
-  display: flex; align-items: center; gap: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.06);
-}
-.sobre-ig-pill span { font-size: 12px; font-weight: 600; color: var(--ink-m); }
-.sobre-ig-pill svg { width: 15px; height: 15px; color: var(--brown); }
-.sobre-heading {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(28px, 3.2vw, 44px); font-weight: 700;
-  line-height: 1.1; letter-spacing: -.02em; color: var(--ink); margin-bottom: 28px;
-}
-.sobre-heading em { font-style: italic; color: var(--brown); }
-.sobre-bio { font-size: 16px; font-weight: 300; color: var(--muted); line-height: 1.8; margin-bottom: 32px; }
-.sobre-bio strong { color: var(--ink-m); font-weight: 500; }
-.sobre-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 40px; }
-.pill {
-  font-size: 12px; font-weight: 500; color: var(--ink-m);
-  padding: 7px 16px; border-radius: 100px;
-  border: 1px solid var(--line); background: var(--white);
-  transition: border-color .2s, color .2s;
-}
-.pill:hover { border-color: var(--brown-m); color: var(--brown); }
-.sobre-creds { display: flex; flex-direction: column; gap: 10px; padding-top: 28px; border-top: 1px solid var(--line); }
-.cred { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 300; }
-.cred::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--yellow); flex-shrink: 0; }
+/* PARA QUIÉN */
+#para{padding:120px 0;background:var(--cream)}
+.para-top{margin-bottom:64px;max-width:600px}
+.sec-eyebrow{font-size:11px;font-weight:700;color:var(--br);letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:20px}
+.sec-h2{font-family:'Montserrat',sans-serif;font-size:clamp(28px,3.6vw,48px);font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.05;margin-bottom:14px}
+.sec-h2 em{font-style:normal;font-weight:300;color:var(--br)}
+.sec-sub{font-size:15px;font-weight:300;color:var(--mu);line-height:1.72}
+.para-rows{display:flex;flex-direction:column;gap:0}
+.para-row{display:grid;grid-template-columns:80px 1fr 1fr;align-items:center;padding:36px 0;border-bottom:1px solid var(--line);background:transparent;transition:background .2s}
+.para-row:first-child{border-top:1px solid var(--line)}
+.para-row:hover{background:rgba(253,252,248,.6)}
+.para-row-num{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--mu2);letter-spacing:.12em}
+.para-row-title{font-family:'Montserrat',sans-serif;font-size:clamp(15px,1.8vw,19px);font-weight:700;color:var(--ink);letter-spacing:-.01em;padding-right:24px}
+.para-row-desc{font-size:14px;font-weight:300;color:var(--mu);line-height:1.72;padding-left:32px;border-left:1px solid var(--line)}
 
-/* ─── PARA QUIÉN ─────────────────────────────── */
-#para-quien { padding: 110px 0; background: var(--cream); }
-.pq-intro { max-width: 540px; margin-bottom: 72px; }
-.pq-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(32px, 3.8vw, 52px); font-weight: 700; color: var(--ink);
-  letter-spacing: -.02em; line-height: 1.1; margin-bottom: 16px;
-}
-.pq-title em { font-style: italic; color: var(--brown); }
-.pq-sub { font-size: 15px; color: var(--muted); font-weight: 300; line-height: 1.7; }
-.pq-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border-radius: 16px; overflow: hidden; }
-.pq-card { background: var(--white); padding: 48px 36px; position: relative; overflow: hidden; transition: background .3s; }
-.pq-card:hover { background: #FEFDF9; }
-.pq-card-accent { position: absolute; top: 0; left: 0; right: 0; height: 2px; }
-.pq-card.c1 .pq-card-accent { background: var(--brown); }
-.pq-card.c2 .pq-card-accent { background: var(--yellow); }
-.pq-card.c3 .pq-card-accent { background: var(--celeste); }
-.pq-icon { width: 48px; height: 48px; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
-.pq-card-title { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; margin-bottom: 14px; line-height: 1.3; }
-.pq-card-desc { font-size: 14px; color: var(--muted); line-height: 1.75; font-weight: 300; }
+/* PROCESO */
+#proceso{padding:120px 0}
+.proceso-g{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-top:64px}
+.paso{background:var(--white);padding:52px 40px;position:relative;overflow:hidden;transition:background .25s}
+.paso:hover{background:#FEFDFB}
+.paso-n{font-family:'Montserrat',sans-serif;font-size:60px;font-weight:800;color:var(--cream2);line-height:1;letter-spacing:-.04em;margin-bottom:28px;transition:color .3s}
+.paso:hover .paso-n{color:var(--cream)}
+.paso-title{font-family:'Montserrat',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:-.01em}
+.paso-desc{font-size:14px;font-weight:300;color:var(--mu);line-height:1.72}
+.paso-accent{position:absolute;bottom:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.paso:hover .paso-accent{transform:scaleX(1)}
+.paso-accent.br{background:var(--br)}
+.paso-accent.yl{background:var(--yl)}
+.paso-accent.cl{background:var(--cl)}
 
-/* ─── PLANES ─────────────────────────────────── */
-#planes { padding: 110px 0; }
-.planes-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 72px; }
-.planes-title { font-family: 'Montserrat', sans-serif; font-size: clamp(32px, 3.8vw, 52px); font-weight: 700; color: var(--ink); letter-spacing: -.02em; line-height: 1.08; }
-.planes-title em { font-style: italic; color: var(--brown); }
-.planes-note { font-size: 13px; color: var(--muted); max-width: 240px; text-align: right; line-height: 1.6; font-weight: 300; }
-.planes-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: auto; gap: 16px; }
-.plan-gap {
-  grid-row: span 2; background: var(--ink); border-radius: 20px; padding: 52px 44px;
-  position: relative; overflow: hidden; display: flex; flex-direction: column;
-}
-.plan-gap::before { content: ''; position: absolute; top: -80px; right: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(212,168,67,.12) 0%, transparent 70%); }
-.plan-gap::after { content: ''; position: absolute; bottom: -60px; left: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(107,175,192,.08) 0%, transparent 70%); }
-.plan-type { font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 20px; }
-.plan-type.dark { color: rgba(255,255,255,.45); }
-.plan-type.light { color: var(--muted2); }
-.plan-name { font-family: 'Montserrat', sans-serif; font-size: clamp(28px, 2.8vw, 42px); font-weight: 400; line-height: 1.05; letter-spacing: -.02em; margin-bottom: 16px; }
-.plan-name.on-dark { color: #fff; }
-.plan-name.on-dark em { font-style: italic; color: var(--yellow); }
-.plan-name.on-light { color: var(--ink); }
-.plan-name.on-light em { font-style: italic; color: var(--brown); }
-.plan-desc { font-size: 14px; line-height: 1.75; font-weight: 300; margin-bottom: 32px; }
-.plan-desc.on-dark { color: rgba(255,255,255,.55); }
-.plan-desc.on-light { color: var(--muted); }
-.plan-features { flex: 1; display: flex; flex-direction: column; gap: 0; margin-bottom: 36px; }
-.plan-feat { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; padding: 11px 0; border-bottom: 1px solid; }
-.plan-feat:first-child { border-top: 1px solid; }
-.plan-feat.dark { color: rgba(255,255,255,.6); border-color: rgba(255,255,255,.07); }
-.plan-feat.light { color: var(--muted); border-color: var(--line); }
-.feat-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
-.feat-dot.yellow { background: var(--yellow); }
-.feat-dot.brown { background: var(--brown-m); }
-.feat-dot.cel { background: var(--celeste); }
-.spots-badge {
-  display: inline-flex; align-items: center; gap: 7px;
-  border-radius: 100px; padding: 7px 14px; font-size: 12px; font-weight: 600;
-  margin-bottom: 20px; width: fit-content;
-}
-.spots-badge.dark { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.7); }
-.spots-badge.light { background: var(--brown-lt); border: 1px solid rgba(107,62,30,.15); color: var(--brown); }
-.spots-badge.cel { background: var(--cel-lt); border: 1px solid rgba(107,175,192,.2); color: var(--celeste); }
-.spot-dot { width: 6px; height: 6px; border-radius: 50%; animation: blink 2s ease-in-out infinite; flex-shrink: 0; }
-.spots-badge.dark .spot-dot { background: var(--yellow); }
-.spots-badge.light .spot-dot { background: var(--brown-m); }
-.spots-badge.cel .spot-dot { background: var(--celeste); }
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
-.plan-btn {
-  display: inline-flex; align-items: center; gap: 9px;
-  font-size: 13px; font-weight: 600; letter-spacing: .02em;
-  padding: 13px 22px; border-radius: 100px;
-  transition: all .2s; width: fit-content; margin-top: auto;
-}
-.plan-btn.yellow { background: var(--yellow); color: var(--ink); box-shadow: 0 6px 24px rgba(212,168,67,.35); }
-.plan-btn.yellow:hover { background: #c49c38; transform: translateY(-1px); }
-.plan-btn.brown-solid { background: var(--brown); color: #fff; box-shadow: 0 6px 24px rgba(107,62,30,.25); }
-.plan-btn.brown-solid:hover { background: var(--brown-m); transform: translateY(-1px); }
-.plan-btn.cream-outline { border: 1px solid var(--line); color: var(--ink-m); background: var(--white); }
-.plan-btn.cream-outline:hover { border-color: var(--brown-m); color: var(--brown); }
-.plan-btn svg { width: 16px; height: 16px; }
-.plan-online {
-  background: var(--brown); border-radius: 20px; padding: 40px 36px;
-  position: relative; overflow: hidden; display: flex; flex-direction: column;
-}
-.plan-online::before { content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,.05); }
-.plan-personalizado {
-  background: var(--cream); border-radius: 20px; padding: 40px 36px;
-  border: 1px solid var(--line); display: flex; flex-direction: column;
-  position: relative; overflow: hidden;
-}
-.plan-personalizado::before { content: ''; position: absolute; bottom: 0; right: 0; width: 160px; height: 160px; border-radius: 50% 0 0 0; background: rgba(107,175,192,.07); }
-.ubicacion-note { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); margin-bottom: 24px; }
-.ubicacion-note svg { width: 14px; height: 14px; color: var(--celeste); }
+/* PLANES */
+#planes{padding:120px 0;background:var(--cream)}
+.planes-top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+.planes-note{font-size:13px;font-weight:400;color:var(--mu);max-width:260px;line-height:1.65;display:flex;align-items:flex-start;gap:8px}
+.planes-note::before{content:'';flex-shrink:0;width:5px;height:5px;border-radius:50%;background:var(--yl);margin-top:5px}
+.planes-g{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:16px;align-items:start}
+.plan{border-radius:16px;padding:44px 36px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.plan.gap{background:var(--white);border:1px solid var(--line)}
+.plan.online{background:var(--ink)}
+.plan.online::before{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(201,154,46,.1) 0%,transparent 70%)}
+.plan.presencial{background:var(--white);border:1px solid var(--line)}
+.plan-ribbon{position:absolute;top:20px;right:20px;background:var(--yl);color:var(--ink);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:100px}
+.plan-type{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:18px}
+.plan.gap .plan-type,.plan.presencial .plan-type{color:var(--mu2)}
+.plan.online .plan-type{color:rgba(255,255,255,.45)}
+.plan-name{font-family:'Montserrat',sans-serif;font-size:clamp(22px,2.4vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:14px}
+.plan.gap .plan-name,.plan.presencial .plan-name{color:var(--ink)}
+.plan.online .plan-name{color:#fff}
+.plan-name em{font-style:normal}
+.plan.gap .plan-name em,.plan.presencial .plan-name em{color:var(--br)}
+.plan.online .plan-name em{color:var(--yl)}
+.plan-desc{font-size:13.5px;line-height:1.7;font-weight:300;margin-bottom:28px}
+.plan.gap .plan-desc,.plan.presencial .plan-desc{color:var(--mu)}
+.plan.online .plan-desc{color:rgba(255,255,255,.55)}
+.plan-feats{flex:1;margin-bottom:28px}
+.pf{display:flex;align-items:flex-start;gap:10px;font-size:13px;padding:10px 0;border-bottom:1px solid}
+.pf:first-child{border-top:1px solid}
+.plan.gap .pf,.plan.presencial .pf{border-color:var(--line);color:var(--mu)}
+.plan.online .pf{border-color:rgba(255,255,255,.07);color:rgba(255,255,255,.65)}
+.pf-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:4.5px}
+.plan.gap .pf-dot{background:var(--br-m)}
+.plan.online .pf-dot{background:var(--yl)}
+.plan.presencial .pf-dot{background:var(--cl)}
+.spots{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;border-radius:100px;padding:7px 13px;margin-bottom:18px;width:fit-content}
+.spots.dk{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7)}
+.spots.lt{background:var(--br-lt);border:1px solid rgba(92,51,23,.14);color:var(--br)}
+.spots.clt{background:var(--cl-lt);border:1px solid rgba(91,158,173,.18);color:var(--cl)}
+.spot-dot{width:6px;height:6px;border-radius:50%;animation:blink 2s ease-in-out infinite;flex-shrink:0}
+.spots.dk .spot-dot{background:var(--yl)}
+.spots.lt .spot-dot{background:var(--br-m)}
+.spots.clt .spot-dot{background:var(--cl)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.plan-btn{display:inline-flex;align-items:center;gap:8px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:13px 22px;border-radius:100px;transition:all .2s;width:fit-content;margin-top:auto}
+.plan-btn.yl-btn{background:var(--yl);color:var(--ink);box-shadow:0 4px 20px rgba(201,154,46,.3)}
+.plan-btn.yl-btn:hover{background:#b88a26;transform:translateY(-1px)}
+.plan-btn.br-btn{background:var(--br);color:#fff;box-shadow:0 4px 20px rgba(92,51,23,.25)}
+.plan-btn.br-btn:hover{background:var(--br-m);transform:translateY(-1px)}
+.plan-btn svg{width:15px;height:15px}
+.plan-loc{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mu);margin-bottom:20px}
+.plan-loc svg{width:13px;height:13px;color:var(--cl);flex-shrink:0}
 
-/* ─── TESTIMONIOS ────────────────────────────── */
-#testimonios { padding: 110px 0; background: var(--cream); }
-.test-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; margin-bottom: 72px; flex-wrap: wrap; }
-.test-title { font-family: 'Montserrat', sans-serif; font-size: clamp(32px, 3.8vw, 52px); font-weight: 700; color: var(--ink); letter-spacing: -.02em; line-height: 1.08; }
-.test-title em { font-style: italic; color: var(--brown); }
-.test-nav-btns { display: flex; gap: 8px; align-items: center; }
-.t-nav-btn {
-  width: 40px; height: 40px; border-radius: 50%;
-  border: 1px solid var(--line); background: var(--white);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; transition: all .2s; color: var(--muted);
+/* TESTIMONIOS */
+#testimonios{padding:120px 0}
+.test-top{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:64px;flex-wrap:wrap}
+.test-featured{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-bottom:16px}
+.test-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tc{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:36px 32px;transition:border-color .25s,transform .3s}
+.tc:hover{border-color:var(--br-line);transform:translateY(-3px)}
+.tc.dark{background:var(--ink);border-color:transparent}
+.tc.dark:hover{border-color:rgba(255,255,255,.08)}
+.tc.accent{background:var(--cream);border-color:transparent}
+.tc-stars{display:flex;gap:2px;margin-bottom:16px}
+.tc-star{font-size:12px;color:var(--yl)}
+.tc-q{font-family:'Montserrat',sans-serif;font-size:36px;font-weight:800;line-height:.7;margin-bottom:10px;letter-spacing:-.02em}
+.tc.dark .tc-q{color:rgba(255,255,255,.12)}
+.tc:not(.dark) .tc-q{color:var(--cream2)}
+.tc-text{font-size:14px;font-weight:300;line-height:1.75;margin-bottom:22px}
+.tc.dark .tc-text{color:rgba(255,255,255,.58);font-size:15px}
+.tc:not(.dark) .tc-text{color:var(--mu)}
+.tc-foot{display:flex;align-items:center;gap:10px;padding-top:18px;border-top:1px solid}
+.tc.dark .tc-foot{border-color:rgba(255,255,255,.08)}
+.tc:not(.dark) .tc-foot{border-color:var(--line)}
+.tc-av{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;color:#fff;flex-shrink:0}
+.tc-name{font-size:13px;font-weight:700}
+.tc.dark .tc-name{color:#fff}
+.tc:not(.dark) .tc-name{color:var(--ink)}
+.tc-meta{font-size:12px;font-weight:300}
+.tc.dark .tc-meta{color:rgba(255,255,255,.4)}
+.tc:not(.dark) .tc-meta{color:var(--mu)}
+.test-prog{margin-top:56px;padding-top:56px;border-top:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center}
+.prog-label{font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;color:var(--mu2);letter-spacing:.16em;text-transform:uppercase;grid-column:1/-1;margin-bottom:-8px}
+.prog-bars{display:flex;flex-direction:column;gap:18px}
+.prog-item{}
+.prog-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.prog-nm{font-size:13px;font-weight:600;color:var(--ink-m)}
+.prog-vl{font-family:'Montserrat',sans-serif;font-size:19px;font-weight:800;color:var(--br);letter-spacing:-.02em}
+.prog-tr{height:4px;background:var(--cream2);border-radius:2px;overflow:hidden}
+.prog-fi{height:100%;border-radius:2px;transition:width 1.4s var(--ease)}
+.prog-fi.br{background:var(--br-m)}
+.prog-fi.yl{background:var(--yl)}
+.prog-fi.cl{background:var(--cl)}
+.prog-summary{display:flex;flex-direction:column;gap:12px}
+.prog-sum-n{font-family:'Montserrat',sans-serif;font-size:clamp(32px,4vw,52px);font-weight:800;color:var(--ink);line-height:1;letter-spacing:-.04em}
+.prog-sum-n span{color:var(--br)}
+.prog-sum-l{font-size:13px;color:var(--mu);font-weight:400;max-width:180px;line-height:1.6}
+
+/* FAQ */
+#faq{padding:120px 0;background:var(--cream)}
+.faq-g{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start;margin-top:64px}
+.faq-side-txt{font-size:14px;font-weight:300;color:var(--mu);line-height:1.75;margin-top:16px}
+.faq-side-cta{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:13px;font-weight:600;color:var(--br);border-bottom:1px solid rgba(92,51,23,.25);padding-bottom:2px;transition:color .2s,border-color .2s}
+.faq-side-cta:hover{color:var(--br-m);border-color:var(--br-m)}
+.faq-side-cta svg{width:14px;height:14px}
+.faq-list{display:flex;flex-direction:column;gap:0}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-item:first-child{border-top:1px solid var(--line)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.01em;user-select:none}
+.faq-ico{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,transform .3s;color:var(--mu)}
+.faq-item.open .faq-ico{background:var(--br);border-color:var(--br);color:#fff;transform:rotate(45deg)}
+.faq-ico svg{width:12px;height:12px}
+.faq-a{display:none;font-size:14px;font-weight:300;color:var(--mu);line-height:1.75;padding-bottom:22px;max-width:540px}
+.faq-item.open .faq-a{display:block}
+
+/* CTA */
+#cta{padding:160px 0;position:relative;overflow:hidden}
+.cta-ga{position:absolute;top:-120px;right:-80px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,154,46,.09) 0%,transparent 70%);filter:blur(60px);pointer-events:none}
+.cta-gb{position:absolute;bottom:-100px;left:-60px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(91,158,173,.07) 0%,transparent 70%);filter:blur(60px);pointer-events:none}
+.cta-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:100px;align-items:center}
+.cta-ey{font-size:11px;font-weight:700;color:var(--br);letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:24px}
+.cta-ey::before{content:'';width:22px;height:1px;background:var(--br)}
+.cta-h{font-family:'Montserrat',sans-serif;font-size:clamp(38px,5.5vw,72px);font-weight:800;letter-spacing:-.04em;line-height:.95;color:var(--ink);margin-bottom:22px}
+.cta-h em{font-style:normal;font-weight:300;color:var(--br);display:block}
+.cta-p{font-size:15px;font-weight:300;color:var(--mu);line-height:1.75;max-width:380px}
+.cta-box{display:flex;flex-direction:column;align-items:center;gap:14px}
+.btn-cta{display:inline-flex;align-items:center;gap:10px;background:var(--br);color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:18px 36px;border-radius:100px;transition:all .2s;white-space:nowrap;box-shadow:0 8px 32px rgba(92,51,23,.3)}
+.btn-cta:hover{background:var(--br-m);transform:translateY(-2px);box-shadow:0 14px 40px rgba(92,51,23,.38)}
+.btn-cta svg{width:19px;height:19px}
+.cta-foot{font-size:12px;color:var(--mu2);text-align:center}
+
+/* FOOTER */
+footer{padding:52px 0 28px;border-top:1px solid var(--line)}
+.foot-i{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:24px;flex-wrap:wrap}
+.foot-brand{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:800;color:var(--ink)}
+.foot-brand span{color:var(--br);font-weight:400}
+.foot-nav{display:flex;gap:24px;flex-wrap:wrap}
+.foot-nav a{font-size:12px;color:var(--mu);font-weight:400;transition:color .2s}
+.foot-nav a:hover{color:var(--br)}
+.foot-soc{display:flex;gap:8px}
+.foot-soc a{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mu);transition:all .2s}
+.foot-soc a:hover{border-color:var(--br-m);color:var(--br);background:var(--br-lt)}
+.foot-soc a svg{width:14px;height:14px}
+.foot-copy{font-size:11px;color:var(--mu2)}
+
+/* WA FLOAT */
+.wa{position:fixed;bottom:28px;right:28px;z-index:999;width:54px;height:54px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(37,211,102,.4);transition:transform .2s,box-shadow .2s}
+.wa:hover{transform:scale(1.08);box-shadow:0 12px 32px rgba(37,211,102,.55)}
+.wa::before{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(37,211,102,.3);animation:wapulse 2.5s ease-out infinite}
+@keyframes wapulse{0%{transform:scale(1);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.wa svg{width:26px;height:26px;color:#fff}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .W{padding:0 28px}
+  .sobre-g{gap:52px}
+  .planes-g{grid-template-columns:1fr 1fr}
+  .plan.online{grid-column:span 2}
+  .test-featured{grid-template-columns:1fr}
+  .test-row{grid-template-columns:1fr 1fr}
+  .faq-g{grid-template-columns:1fr}
+  .cta-inner{grid-template-columns:1fr;gap:48px}
+  .cta-box{align-items:flex-start}
+  .proceso-g{grid-template-columns:1fr}
+  .para-row{grid-template-columns:60px 1fr}
+  .para-row-desc{display:none}
+  .test-prog{grid-template-columns:1fr;gap:32px}
+  .prog-summary{flex-direction:row;gap:32px}
+  .nav-links,.nav-r{display:none}
+  .ham{display:flex}
 }
-.t-nav-btn:hover { border-color: var(--brown-m); color: var(--brown); background: var(--brown-lt); }
-.t-nav-btn svg { width: 16px; height: 16px; }
-.test-grid { display: grid; grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: auto auto; gap: 16px; }
-.t-card { background: var(--white); border-radius: 16px; padding: 36px 32px; border: 1px solid transparent; transition: border-color .3s, transform .3s; position: relative; }
-.t-card:hover { border-color: var(--line); transform: translateY(-3px); }
-.t-card.tall { grid-row: span 2; }
-.t-card.featured { background: var(--ink); border-color: transparent; }
-.t-card.featured:hover { border-color: rgba(255,255,255,.1); }
-.t-stars { display: flex; gap: 2px; margin-bottom: 18px; }
-.t-star { font-size: 12px; color: var(--yellow); }
-.t-open-quote { font-family: 'Montserrat', sans-serif; font-size: 40px; font-weight: 800; line-height: .8; margin-bottom: 12px; }
-.t-card.featured .t-open-quote { color: rgba(255,255,255,.15); }
-.t-card:not(.featured) .t-open-quote { color: var(--cream2); }
-.t-text { font-size: 14px; line-height: 1.75; font-weight: 300; margin-bottom: 24px; }
-.t-card.featured .t-text { color: rgba(255,255,255,.6); font-size: 15px; }
-.t-card:not(.featured) .t-text { color: var(--muted); }
-.t-card.tall:not(.featured) .t-text { font-size: 15px; }
-.t-author { display: flex; align-items: center; gap: 10px; padding-top: 20px; border-top: 1px solid; }
-.t-card.featured .t-author { border-color: rgba(255,255,255,.08); }
-.t-card:not(.featured) .t-author { border-color: var(--line); }
-.t-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 400; color: #fff; flex-shrink: 0; }
-.t-name { font-size: 13px; font-weight: 600; }
-.t-card.featured .t-name { color: #fff; }
-.t-card:not(.featured) .t-name { color: var(--ink); }
-.t-meta { font-size: 12px; font-weight: 300; }
-.t-card.featured .t-meta { color: rgba(255,255,255,.45); }
-.t-card:not(.featured) .t-meta { color: var(--muted); }
-.test-progress { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--line); }
-.test-progress-label { font-size: 11px; font-weight: 600; color: var(--muted2); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 24px; }
-.progress-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.prog { display: flex; flex-direction: column; gap: 10px; }
-.prog-header { display: flex; justify-content: space-between; align-items: baseline; }
-.prog-name { font-size: 13px; font-weight: 500; color: var(--ink-m); }
-.prog-val { font-family: 'Montserrat', sans-serif; font-size: 20px; font-weight: 700; color: var(--brown); }
-.prog-track { height: 4px; background: var(--cream2); border-radius: 2px; overflow: hidden; }
-.prog-fill { height: 100%; border-radius: 2px; transition: width 1.2s var(--e); }
-.prog-fill.br { background: var(--brown-m); }
-.prog-fill.yl { background: var(--yellow); }
-.prog-fill.cl { background: var(--celeste); }
-
-/* ─── CTA FINAL ──────────────────────────────── */
-#cta { padding: 140px 0; position: relative; overflow: hidden; }
-.cta-orb1 { position: absolute; top: -80px; right: 0; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(212,168,67,.1) 0%, transparent 70%); filter: blur(60px); pointer-events: none; }
-.cta-orb2 { position: absolute; bottom: -80px; left: 0; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(107,175,192,.08) 0%, transparent 70%); filter: blur(60px); pointer-events: none; }
-.cta-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 80px; align-items: center; }
-.cta-eyebrow { font-size: 10px; font-weight: 600; color: var(--brown-m); letter-spacing: .16em; text-transform: uppercase; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
-.cta-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--brown-m); }
-.cta-title { font-family: 'Montserrat', sans-serif; font-size: clamp(42px, 5.5vw, 76px); font-weight: 300; line-height: .95; letter-spacing: -.03em; color: var(--ink); margin-bottom: 24px; }
-.cta-title em { font-style: italic; font-weight: 600; color: var(--brown); display: block; }
-.cta-sub { font-size: 15px; font-weight: 300; color: var(--muted); line-height: 1.75; max-width: 380px; }
-.cta-right { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.btn-cta-main {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: var(--brown); color: #fff;
-  font-size: 14px; font-weight: 600; letter-spacing: .02em;
-  padding: 18px 32px; border-radius: 100px;
-  transition: all .2s; white-space: nowrap;
-  box-shadow: 0 8px 32px rgba(107,62,30,.3);
-}
-.btn-cta-main:hover { background: var(--brown-m); transform: translateY(-2px); box-shadow: 0 14px 40px rgba(107,62,30,.4); }
-.btn-cta-main svg { width: 20px; height: 20px; }
-.cta-note { font-size: 12px; color: var(--muted2); text-align: center; }
-
-/* ─── FOOTER ─────────────────────────────────── */
-footer { padding: 52px 0 32px; border-top: 1px solid var(--line); }
-.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 24px; flex-wrap: wrap; }
-.footer-brand-name { font-family: 'Montserrat', sans-serif; font-size: 18px; font-weight: 700; color: var(--ink); }
-.footer-brand-name em { font-style: normal; font-weight: 400; color: var(--brown); }
-.footer-nav { display: flex; gap: 24px; flex-wrap: wrap; }
-.footer-nav a { font-size: 12px; color: var(--muted); font-weight: 400; transition: color .2s; }
-.footer-nav a:hover { color: var(--brown); }
-.footer-social { display: flex; gap: 8px; }
-.footer-social a { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--muted); transition: all .2s; }
-.footer-social a:hover { border-color: var(--brown-m); color: var(--brown); background: var(--brown-lt); }
-.footer-social a svg { width: 14px; height: 14px; }
-.footer-copy { font-size: 11px; color: var(--muted2); }
-
-/* ─── WA FLOAT ───────────────────────────────── */
-.wa { position: fixed; bottom: 28px; right: 28px; z-index: 99; width: 54px; height: 54px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(37,211,102,.4); transition: transform .2s, box-shadow .2s; }
-.wa:hover { transform: scale(1.08); box-shadow: 0 12px 32px rgba(37,211,102,.55); }
-.wa::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid rgba(37,211,102,.3); animation: wap 2.5s ease-out infinite; }
-@keyframes wap { 0%{transform:scale(1);opacity:1} 100%{transform:scale(1.7);opacity:0} }
-.wa svg { width: 26px; height: 26px; color: #fff; }
-
-/* ─── RESPONSIVE ─────────────────────────────── */
-@media (max-width: 1024px) {
-  .wrap { padding: 0 28px; }
-  .planes-grid { grid-template-columns: 1fr 1fr; }
-  .plan-gap { grid-row: auto; }
-  .test-grid { grid-template-columns: 1fr 1fr; }
-  .t-card.tall { grid-row: auto; }
-  .sobre-grid { gap: 52px; }
-  .cta-inner { grid-template-columns: 1fr; gap: 48px; }
-  .cta-right { align-items: flex-start; }
-  .progress-grid { grid-template-columns: 1fr; gap: 16px; }
-  .nav-links { gap: 2px; }
-  .nav-links a { padding: 6px 10px; font-size: 12px; }
-}
-@media (max-width: 768px) {
-  .wrap { padding: 0 20px; }
-  section { padding: 80px 0 !important; }
-  #hero { padding-top: 80px !important; }
-  .hero-role-row { flex-direction: column; gap: 20px; }
-  .hero-role-right { align-items: flex-start; }
-  .nav-links, .nav-right { display: none; }
-  .ham { display: flex; }
-  .sobre-grid { grid-template-columns: 1fr; }
-  .sobre-num { right: 0; }
-  .sobre-ig-pill { left: 0; }
-  .pq-cards { grid-template-columns: 1fr; }
-  .planes-grid { grid-template-columns: 1fr; }
-  .planes-header { flex-direction: column; gap: 12px; }
-  .planes-note { text-align: left; }
-  .test-grid { grid-template-columns: 1fr; }
-  .test-header { flex-direction: column; gap: 20px; }
-  .cta-inner { grid-template-columns: 1fr; gap: 40px; }
-  .footer-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .footer-nav { display: none; }
-  .hero-scroll { display: none; }
+@media(max-width:768px){
+  .W{padding:0 20px}
+  section{padding:88px 0!important}
+  #hero{padding-top:80px!important}
+  .hero-stats{gap:0}
+  .h-stat{padding-right:20px;margin-right:20px}
+  .sobre-g{grid-template-columns:1fr}
+  .sobre-chip{right:0}
+  .sobre-ig-tag{left:0}
+  .planes-g{grid-template-columns:1fr}
+  .plan.online{grid-column:auto}
+  .proceso-g{grid-template-columns:1fr}
+  .test-featured{grid-template-columns:1fr}
+  .test-row{grid-template-columns:1fr}
+  .test-row .tc:nth-child(3){display:none}
+  .cta-inner{grid-template-columns:1fr;gap:40px}
+  .foot-nav{display:none}
+  .foot-i{flex-direction:column;align-items:flex-start}
+  .para-row{grid-template-columns:48px 1fr;padding:28px 0}
+  .proof-i{gap:20px}
+  .planes-top{flex-direction:column;gap:12px}
+  .test-top{flex-direction:column;align-items:flex-start}
+  .prog-summary{flex-direction:column}
 }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav id="nav">
-  <div class="wrap nav-inner">
-    <div class="nav-brand">Belén <em>Pelaez</em></div>
+  <div class="W nav-i">
+    <div class="nav-logo">Belén <span>Pelaez</span></div>
     <ul class="nav-links">
       <li><a href="#sobre">Sobre mí</a></li>
+      <li><a href="#proceso">Cómo funciona</a></li>
       <li><a href="#planes">Planes</a></li>
       <li><a href="#testimonios">Testimonios</a></li>
-      <li><a href="#testimonios" class="nav-prog">📈 Progreso alumnas</a></li>
+      <li><a href="#testimonios" class="badge">Progreso alumnas</a></li>
     </ul>
-    <div class="nav-right">
-      <a class="nav-ig" href="https://www.instagram.com/belunatural.fit" target="_blank">
+    <div class="nav-r">
+      <a class="nav-ig" href="https://www.instagram.com/belunatural.fit" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         @belunatural.fit
       </a>
-      <a class="nav-cta-btn" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20quiero%20info%20sobre%20los%20planes" target="_blank">
+      <a class="nav-wa" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20quiero%20info%20sobre%20los%20planes" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.519 5.856L.057 23.857a.75.75 0 00.918.981l6.297-1.647A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.75 9.75 0 01-4.96-1.356l-.353-.21-3.66.957.975-3.565-.228-.366A9.75 9.75 0 1112 21.75z"/></svg>
         Consultar
       </a>
@@ -513,386 +369,427 @@ footer { padding: 52px 0 32px; border-top: 1px solid var(--line); }
   </div>
 </nav>
 
-<!-- MOBILE MENU -->
-<div class="mob-overlay" id="mobMenu">
-  <span class="mob-close" id="mobClose">✕</span>
-  <a href="#sobre" class="mob-l">Sobre mí</a>
-  <a href="#planes" class="mob-l">Planes</a>
-  <a href="#testimonios" class="mob-l">Testimonios</a>
-  <a href="#testimonios" class="mob-l" style="color:var(--celeste)">Progreso alumnas</a>
-  <a href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20quiero%20info%20sobre%20los%20planes" target="_blank" style="font-size:18px;background:var(--brown);color:#fff;padding:14px 36px;border-radius:100px;font-family:'Jost',sans-serif;font-weight:600;">Consultar ahora</a>
+<div class="mob" id="mob">
+  <span class="mob-x" id="mobX">✕</span>
+  <a href="#sobre">Sobre mí</a>
+  <a href="#proceso">Cómo funciona</a>
+  <a href="#planes">Planes</a>
+  <a href="#testimonios">Testimonios</a>
+  <a href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20quiero%20info%20sobre%20los%20planes" target="_blank" rel="noopener" style="font-size:16px;background:var(--br);color:#fff;padding:14px 36px;border-radius:100px;font-family:'Montserrat',sans-serif;font-weight:700;letter-spacing:.04em;text-transform:uppercase">Consultar ahora</a>
 </div>
 
-<!-- HERO -->
 <section id="hero">
-  <div class="hero-bg-orbs">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
-  <div class="wrap">
-    <div class="hero-content">
-      <div class="hero-tag r">Personal Trainer &amp; Instructora de G.A.P.</div>
-      <h1 class="hero-name r" style="transition-delay:.08s">Belén<br><em>Pelaez.</em></h1>
-      <div class="hero-role-row r" style="transition-delay:.18s">
-        <p class="hero-role-text">
-          <strong>Entrenamiento que se adapta a tu vida real.</strong><br>
-          Planes online y presenciales para mujeres que quieren resultados con acompañamiento de verdad.
-        </p>
-        <div class="hero-role-right">
-          <div class="hero-stat"><strong>+10K</strong> seguidoras</div>
-        </div>
-      </div>
-      <div class="hero-cta-row r" style="transition-delay:.28s">
-        <a class="btn-solid" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20quiero%20empezar%20a%20entrenar%20con%20vos%20👋" target="_blank">
+  <div class="hero-glow"><div class="glow-a"></div><div class="glow-b"></div></div>
+  <div class="W">
+    <div class="hero-body">
+      <div class="hero-kicker" data-r>Personal Trainer &amp; Instructora de G.A.P.</div>
+      <div class="hero-h1" data-r style="transition-delay:.06s">Entrenamiento personalizado para mujeres reales</div>
+      <h1 class="hero-headline" data-r style="transition-delay:.12s">El plan<br>que<br><em>faltaba.</em></h1>
+      <p class="hero-sub" data-r style="transition-delay:.2s">Rutinas diseñadas para <strong>tu cuerpo y tu ritmo de vida</strong>, con seguimiento semanal y ajustes constantes. Online o en el gym. Sin excusas.</p>
+      <div class="hero-ctas" data-r style="transition-delay:.28s">
+        <a class="btn-primary" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20quiero%20empezar%20a%20entrenar.%20¿Tenés%20lugar%3F%20👋" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.519 5.856L.057 23.857a.75.75 0 00.918.981l6.297-1.647A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.75 9.75 0 01-4.96-1.356l-.353-.21-3.66.957.975-3.565-.228-.366A9.75 9.75 0 1112 21.75z"/></svg>
-          Empezar ahora
+          Consultar mi lugar
         </a>
-        <a class="btn-line" href="#planes">
-          Ver planes
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
+        <a class="btn-ghost" href="#planes">Ver planes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="hero-stats" data-r style="transition-delay:.36s">
+        <div class="h-stat"><div class="h-stat-n">+10<span>K</span></div><div class="h-stat-l">Seguidoras en Instagram</div></div>
+        <div class="h-stat"><div class="h-stat-n">+200</div><div class="h-stat-l">Alumnas entrenadas</div></div>
+        <div class="h-stat"><div class="h-stat-n">5<span>+</span></div><div class="h-stat-l">Años de experiencia</div></div>
       </div>
     </div>
   </div>
-  <div class="hero-scroll rf" style="transition-delay:.5s">
-    scroll
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-  </div>
 </section>
 
-<div class="divider"></div>
+<div id="proof">
+  <div class="W proof-i">
+    <div class="proof-item"><strong>Oxígeno Fitness Gym</strong> — Instructora presencial</div>
+    <div class="proof-dot"></div>
+    <div class="proof-item"><strong>MásEntrenam</strong> — Personal trainer</div>
+    <div class="proof-dot"></div>
+    <div class="proof-item">+10.000 seguidoras en <strong>@belunatural.fit</strong></div>
+    <div class="proof-dot"></div>
+    <div class="proof-item">Seguimiento <strong>semanal real</strong> · Sin plantillas</div>
+  </div>
+</div>
 
-<!-- SOBRE MÍ -->
 <section id="sobre">
-  <div class="wrap">
-    <div class="section-label r">Sobre mí</div>
-    <div class="sobre-grid">
-      <div class="sobre-photo-wrap rl">
-        <div class="sobre-photo">
+  <div class="W">
+    <div class="sobre-g">
+      <div class="sobre-img-w" data-r="l">
+        <div class="sobre-img">
+          <!-- <img src="foto-belen.jpg" alt="Belén Pelaez"> -->
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </div>
-        <div class="sobre-num">
-          <div class="sobre-num-big">+10K</div>
-          <div class="sobre-num-label">seguidoras en Instagram</div>
-        </div>
-        <div class="sobre-ig-pill">
+        <div class="sobre-chip"><div class="sobre-chip-n">+10K</div><div class="sobre-chip-l">seguidoras en Instagram</div></div>
+        <div class="sobre-ig-tag">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
           <span>@belunatural.fit</span>
         </div>
       </div>
-      <div>
-        <h2 class="sobre-heading rr">Instructora de fitness,<br>personal trainer<br><em>y bailarina.</em></h2>
-        <p class="sobre-bio rr" style="transition-delay:.1s">Me llamo Belén y entreno mujeres que quieren cambiar su cuerpo pero que <strong>necesitan más que una rutina</strong>: necesitan guía, estructura y a alguien que las motive cuando no hay ganas.<br><br>Trabajo en <strong>@oxigeno.fitnesgym</strong> y en <strong>@masentrenam</strong>. Mi especialidad es hacer que el entrenamiento encaje en tu vida real, no al revés.</p>
-        <div class="sobre-pills rr" style="transition-delay:.15s">
-          <span class="pill">🏋️ Fitness</span>
-          <span class="pill">💃 Bailarina</span>
-          <span class="pill">🍑 G.A.P.</span>
-          <span class="pill">📲 Online</span>
-          <span class="pill">🏅 Presencial</span>
-        </div>
-        <div class="sobre-creds rr" style="transition-delay:.2s">
-          <div class="cred">Instructora en fitness — @oxigeno.fitnesgym</div>
-          <div class="cred">Personal trainer — @masentrenam</div>
-          <div class="cred">Instructora de G.A.P. grupal</div>
-          <div class="cred">Más de 5 años de experiencia</div>
+      <div class="sobre-txt">
+        <span class="sobre-eyebrow" data-r>La entrenadora</span>
+        <div class="sobre-name" data-r style="transition-delay:.06s">Belén<br>Pelaez</div>
+        <div class="sobre-role" data-r style="transition-delay:.1s">Personal Trainer · G.A.P. · Bailarina</div>
+        <p class="sobre-bio" data-r style="transition-delay:.15s">Entreno mujeres que quieren cambiar su cuerpo pero que necesitan más que una rutina: necesitan <strong>estructura, seguimiento y a alguien que las motive cuando no hay ganas.</strong><br><br>Mi metodología es simple: un plan hecho para tu cuerpo, ajustes constantes según tu evolución, y acompañamiento real semana a semana. No hay plantillas, no hay automatizaciones.</p>
+        <div class="sobre-creds" data-r style="transition-delay:.2s">
+          <div class="sobre-cred"><div class="sobre-cred-dot br"></div>Instructora en Fitness — Oxígeno Fitness Gym</div>
+          <div class="sobre-cred"><div class="sobre-cred-dot br"></div>Personal Trainer — MásEntrenam</div>
+          <div class="sobre-cred"><div class="sobre-cred-dot yl"></div>Instructora de G.A.P. grupal</div>
+          <div class="sobre-cred"><div class="sobre-cred-dot cl"></div>Más de 5 años de experiencia en entrenamiento femenino</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
+<div class="div"></div>
 
-<!-- PARA QUIÉN -->
-<section id="para-quien">
-  <div class="wrap">
-    <div class="pq-intro">
-      <div class="section-label r">¿Esto es para vos?</div>
-      <h2 class="pq-title r">Te reconocés<br>en <em>alguna de estas?</em></h2>
-      <p class="pq-sub r">Si te identificás con alguna, estás en el lugar correcto.</p>
+<section id="para">
+  <div class="W">
+    <div class="para-top">
+      <span class="sec-eyebrow" data-r>¿Esto es para vos?</span>
+      <h2 class="sec-h2" data-r style="transition-delay:.06s">Te reconocés<br>en <em>alguna de estas?</em></h2>
+      <p class="sec-sub" data-r style="transition-delay:.12s">Si te identificás, estás en el lugar correcto.</p>
     </div>
-    <div class="pq-cards r">
-      <div class="pq-card c1">
-        <div class="pq-card-accent"></div>
-        <div class="pq-icon">💪</div>
-        <div class="pq-card-title">Querés mejorar tu físico</div>
-        <p class="pq-card-desc">Sabés qué querés lograr pero no sabés cómo hacerlo sin perder el tiempo o lastimarte en el intento.</p>
+    <div class="para-rows" data-r style="transition-delay:.18s">
+      <div class="para-row">
+        <div class="para-row-num">01</div>
+        <div class="para-row-title">Querés mejorar tu físico y no sabés por dónde empezar</div>
+        <div class="para-row-desc">Sabés qué querés lograr pero sin un plan claro perdés tiempo y energía. Necesitás estructura, no más videos de YouTube.</div>
       </div>
-      <div class="pq-card c2">
-        <div class="pq-card-accent"></div>
-        <div class="pq-icon">📅</div>
-        <div class="pq-card-title">Te cuesta ser constante</div>
-        <p class="pq-card-desc">Empezás con todo y en dos semanas la vida se mete. Necesitás estructura y alguien que te ayude a no soltar.</p>
+      <div class="para-row">
+        <div class="para-row-num">02</div>
+        <div class="para-row-title">Empezás y abandonás. La constancia es tu problema</div>
+        <div class="para-row-desc">No es falta de voluntad: es falta de seguimiento. Con acompañamiento semanal real, la constancia deja de ser un problema.</div>
       </div>
-      <div class="pq-card c3">
-        <div class="pq-card-accent"></div>
-        <div class="pq-icon">🧭</div>
-        <div class="pq-card-title">Necesitás guía real</div>
-        <p class="pq-card-desc">No querés ejercicios al azar. Querés un plan hecho para vos, con alguien que te corrija y acompañe de verdad.</p>
+      <div class="para-row">
+        <div class="para-row-num">03</div>
+        <div class="para-row-title">Querés guía real, no una rutina genérica</div>
+        <div class="para-row-desc">Necesitás que alguien entienda tu cuerpo, tu tiempo y tus límites. Y que el plan cambie con vos, no que sea el mismo para todas.</div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
+<div class="div"></div>
 
-<!-- PLANES -->
+<section id="proceso">
+  <div class="W">
+    <div class="para-top">
+      <span class="sec-eyebrow" data-r>El proceso</span>
+      <h2 class="sec-h2" data-r style="transition-delay:.06s">Tres pasos y<br><em>ya estás entrenando.</em></h2>
+    </div>
+    <div class="proceso-g">
+      <div class="paso" data-r>
+        <div class="paso-n">01</div>
+        <div class="paso-title">Me escribís</div>
+        <p class="paso-desc">Un mensaje por WhatsApp es suficiente. Contame tu objetivo, cuánto tiempo tenés y dónde vas a entrenar.</p>
+        <div class="paso-accent br"></div>
+      </div>
+      <div class="paso" data-r style="transition-delay:.1s">
+        <div class="paso-n">02</div>
+        <div class="paso-title">Evaluación inicial</div>
+        <p class="paso-desc">Te hago preguntas específicas sobre tu historial, tu cuerpo y tu rutina. Sin juzgar, solo para entender tu punto de partida.</p>
+        <div class="paso-accent yl"></div>
+      </div>
+      <div class="paso" data-r style="transition-delay:.2s">
+        <div class="paso-n">03</div>
+        <div class="paso-title">Arrancás con tu plan</div>
+        <p class="paso-desc">Recibís tu rutina personalizada y empezamos. Revisamos juntas semana a semana y ajustamos lo que sea necesario.</p>
+        <div class="paso-accent cl"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
 <section id="planes">
-  <div class="wrap">
-    <div class="planes-header">
+  <div class="W">
+    <div class="planes-top">
       <div>
-        <div class="section-label r">Los planes</div>
-        <h2 class="planes-title r">Encontrá el que<br><em>es para vos.</em></h2>
+        <span class="sec-eyebrow" data-r>Los planes</span>
+        <h2 class="sec-h2" data-r style="transition-delay:.06s">Elegí el que<br><em>encaja con vos.</em></h2>
       </div>
-      <p class="planes-note r" style="transition-delay:.1s">Los cupos son limitados. Trabajo con pocas alumnas a la vez para garantizar atención real.</p>
+      <p class="planes-note" data-r style="transition-delay:.12s">Cupos limitados por mes. Trabajo con pocas alumnas a la vez para que el seguimiento sea real.</p>
     </div>
-    <div class="planes-grid">
-      <!-- GAP -->
-      <div class="plan-gap r">
-        <div class="plan-type dark">Grupal · Presencial</div>
-        <h3 class="plan-name on-dark">Clases de<br><em>G.A.P.</em></h3>
-        <p class="plan-desc on-dark">Glúteos, Abdomen y Piernas en grupo. La energía colectiva que no conseguís entrenando sola.</p>
-        <div class="plan-features">
-          <div class="plan-feat dark"><div class="feat-dot yellow"></div>Clases en @oxigeno.fitnesgym</div>
-          <div class="plan-feat dark"><div class="feat-dot yellow"></div>Todos los niveles bienvenidas</div>
-          <div class="plan-feat dark"><div class="feat-dot yellow"></div>Clases grupales</div>
-          <div class="plan-feat dark"><div class="feat-dot yellow"></div>Horarios flexibles</div>
+    <div class="planes-g">
+      <div class="plan online" data-r>
+        <div class="plan-ribbon">Más elegido</div>
+        <div class="plan-type">Online · Para entrenar donde quieras</div>
+        <div class="plan-name">Plan <em>Online</em></div>
+        <p class="plan-desc">Rutina mensual diseñada para vos. Podés entrenar en casa o en el gym. Con seguimiento por WhatsApp y revisión mensual de tu evolución.</p>
+        <div class="plan-feats">
+          <div class="pf"><div class="pf-dot"></div>Rutina mensual 100% personalizada</div>
+          <div class="pf"><div class="pf-dot"></div>Check mensual de progreso</div>
+          <div class="pf"><div class="pf-dot"></div>Seguimiento por WhatsApp</div>
+          <div class="pf"><div class="pf-dot"></div>Ajustes según tu evolución</div>
+          <div class="pf"><div class="pf-dot"></div>Funciona en casa o en el gym</div>
         </div>
-        <div class="spots-badge dark"><div class="spot-dot"></div>Cupos disponibles este mes</div>
-        <a class="plan-btn yellow" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20quiero%20info%20sobre%20las%20clases%20de%20G.A.P." target="_blank">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.519 5.856L.057 23.857a.75.75 0 00.918.981l6.297-1.647A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.75 9.75 0 01-4.96-1.356l-.353-.21-3.66.957.975-3.565-.228-.366A9.75 9.75 0 1112 21.75z"/></svg>
-          Consultar horarios
-        </a>
-      </div>
-      <!-- ONLINE -->
-      <div class="plan-online r" style="transition-delay:.1s">
-        <div class="plan-type dark">Online · Recomendado</div>
-        <h3 class="plan-name on-dark">Plan <em>Online</em><br>Personalizado</h3>
-        <p class="plan-desc on-dark">Tu rutina diseñada para vos, con seguimiento real y ajustes mes a mes. Desde donde estés.</p>
-        <div class="plan-features">
-          <div class="plan-feat dark"><div class="feat-dot yellow"></div>Rutina mensual hecha para vos</div>
-          <div class="plan-feat dark"><div class="feat-dot yellow"></div>Check mensual de progreso</div>
-          <div class="plan-feat dark"><div class="feat-dot yellow"></div>Seguimiento por WhatsApp</div>
-          <div class="plan-feat dark"><div class="feat-dot yellow"></div>En casa o en el gym</div>
-        </div>
-        <div class="spots-badge dark" style="margin-bottom:16px;"><div class="spot-dot"></div>Quedan pocos cupos</div>
-        <a class="plan-btn yellow" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20me%20interesa%20el%20plan%20online%20personalizado%20🙋‍♀️" target="_blank">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.519 5.856L.057 23.857a.75.75 0 00.918.981l6.297-1.647A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.75 9.75 0 01-4.96-1.356l-.353-.21-3.66.957.975-3.565-.228-.366A9.75 9.75 0 1112 21.75z"/></svg>
+        <div class="spots dk"><div class="spot-dot"></div>Quedan pocos cupos este mes</div>
+        <a class="plan-btn yl-btn" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20me%20interesa%20el%20Plan%20Online.%20¿Tenés%20lugar%3F%20🙋‍♀️" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.519 5.856L.057 23.857a.75.75 0 00.918.981l6.297-1.647A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.75 9.75 0 01-4.96-1.356l-.353-.21-3.66.957.975-3.565-.228-.366A9.75 9.75 0 1112 21.75z"/></svg>
           Quiero este plan
         </a>
       </div>
-      <!-- PERSONALIZADO -->
-      <div class="plan-personalizado r" style="transition-delay:.2s">
-        <div class="plan-type light">Presencial · Gym</div>
-        <h3 class="plan-name on-light">Plan<br><em>100% Personalizado</em></h3>
-        <p class="plan-desc on-light">El nivel máximo. Entrenás en el gym con atención, seguimiento semanal y ajustes constantes.</p>
-        <div class="plan-features">
-          <div class="plan-feat light"><div class="feat-dot brown"></div>Rutina 100% para tu cuerpo</div>
-          <div class="plan-feat light"><div class="feat-dot brown"></div>Seguimiento semanal real</div>
-          <div class="plan-feat light"><div class="feat-dot brown"></div>Ajustes según tu evolución</div>
-          <div class="plan-feat light"><div class="feat-dot brown"></div>Asesoramiento constante</div>
+      <div class="plan gap" data-r style="transition-delay:.12s">
+        <div class="plan-type">Grupal · Presencial en el gym</div>
+        <div class="plan-name">Clases de <em>G.A.P.</em></div>
+        <p class="plan-desc">Glúteos, Abdomen y Piernas en grupo. La energía colectiva que no conseguís entrenando sola. Todos los niveles bienvenidos.</p>
+        <div class="plan-feats">
+          <div class="pf"><div class="pf-dot"></div>Clases en Oxígeno Fitness Gym</div>
+          <div class="pf"><div class="pf-dot"></div>Clases grupales guiadas</div>
+          <div class="pf"><div class="pf-dot"></div>Todos los niveles</div>
+          <div class="pf"><div class="pf-dot"></div>Horarios variados</div>
         </div>
-        <div class="ubicacion-note">
+        <div class="spots lt"><div class="spot-dot"></div>Cupos disponibles este mes</div>
+        <a class="plan-btn br-btn" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20quiero%20info%20sobre%20las%20clases%20de%20G.A.P." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.519 5.856L.057 23.857a.75.75 0 00.918.981l6.297-1.647A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.75 9.75 0 01-4.96-1.356l-.353-.21-3.66.957.975-3.565-.228-.366A9.75 9.75 0 1112 21.75z"/></svg>
+          Consultar horarios
+        </a>
+      </div>
+      <div class="plan presencial" data-r style="transition-delay:.24s">
+        <div class="plan-type">Presencial · Solo en el gym</div>
+        <div class="plan-name">Plan <em>1:1</em> Personalizado</div>
+        <p class="plan-desc">El nivel máximo. Entrenás en el gym con seguimiento semanal, ajustes constantes y atención 100% concentrada en tu proceso.</p>
+        <div class="plan-feats">
+          <div class="pf"><div class="pf-dot"></div>Rutina 100% para tu cuerpo</div>
+          <div class="pf"><div class="pf-dot"></div>Seguimiento semanal real</div>
+          <div class="pf"><div class="pf-dot"></div>Ajustes según tu evolución</div>
+          <div class="pf"><div class="pf-dot"></div>Asesoramiento constante</div>
+        </div>
+        <div class="plan-loc">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
           Solo presencial en el gimnasio
         </div>
-        <div class="spots-badge light"><div class="spot-dot"></div>Cupos muy limitados</div>
-        <a class="plan-btn brown-solid" style="margin-top:16px;" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20me%20interesa%20el%20plan%20100%25%20personalizado%20presencial.%20¿Tenés%20lugar%3F" target="_blank">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.519 5.856L.057 23.857a.75.75 0 00.918.981l6.297-1.647A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.75 9.75 0 01-4.96-1.356l-.353-.21-3.66.957.975-3.565-.228-.366A9.75 9.75 0 1112 21.75z"/></svg>
-          Consultar lugar
+        <div class="spots clt"><div class="spot-dot"></div>Cupos muy limitados</div>
+        <a class="plan-btn br-btn" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20me%20interesa%20el%20Plan%201%3A1%20personalizado.%20¿Tenés%20lugar%3F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.519 5.856L.057 23.857a.75.75 0 00.918.981l6.297-1.647A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.75 9.75 0 01-4.96-1.356l-.353-.21-3.66.957.975-3.565-.228-.366A9.75 9.75 0 1112 21.75z"/></svg>
+          Consultar disponibilidad
         </a>
       </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
+<div class="div"></div>
 
-<!-- TESTIMONIOS -->
 <section id="testimonios">
-  <div class="wrap">
-    <div class="test-header">
+  <div class="W">
+    <div class="test-top">
       <div>
-        <div class="section-label r">Testimonios</div>
-        <h2 class="test-title r">Lo que dicen<br><em>mis alumnas.</em></h2>
+        <span class="sec-eyebrow" data-r>Testimonios</span>
+        <h2 class="sec-h2" data-r style="transition-delay:.06s">Lo que dicen<br><em>mis alumnas.</em></h2>
       </div>
-      <div class="test-nav-btns">
-        <button class="t-nav-btn" id="tPrev" aria-label="Anterior">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <button class="t-nav-btn" id="tNext" aria-label="Siguiente">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
+      <a href="https://www.instagram.com/belunatural.fit" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--br);border-bottom:1px solid rgba(92,51,23,.2);padding-bottom:2px;transition:color .2s" data-r>
+        Ver en Instagram
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
     </div>
-    <div class="test-grid" id="testGrid">
-      <div class="t-card tall featured r">
-        <div class="t-stars"><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span></div>
-        <div class="t-open-quote">"</div>
-        <p class="t-text">En 4 meses logré lo que no pude en 3 años yendo al gym sola. Belén no solo me mandó una rutina — estuvo presente cada semana, me corrigió, me motivó cuando quería bajar los brazos y ajustó el plan cuando lo necesité. El seguimiento lo cambia absolutamente todo.</p>
-        <div class="t-author">
-          <div class="t-avatar" style="background:linear-gradient(135deg,#9A6240,#6B3E1E)">L</div>
-          <div><div class="t-name">Laura M.</div><div class="t-meta">Plan 100% personalizado · 4 meses</div></div>
+    <div class="test-featured">
+      <div class="tc dark" data-r>
+        <div class="tc-stars"><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span></div>
+        <div class="tc-q">"</div>
+        <p class="tc-text">En 4 meses logré lo que no pude en 3 años yendo al gym sola. Belén no solo me mandó una rutina: estuvo presente cada semana, me corrigió, me motivó cuando quería bajar los brazos, y ajustó el plan cuando lo necesité. El seguimiento semanal lo cambia todo.</p>
+        <div class="tc-foot">
+          <div class="tc-av" style="background:linear-gradient(135deg,#9A6240,#5C3317)">L</div>
+          <div><div class="tc-name">Laura M.</div><div class="tc-meta">Plan 1:1 personalizado · 4 meses</div></div>
         </div>
       </div>
-      <div class="t-card r" style="transition-delay:.08s">
-        <div class="t-stars"><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span></div>
-        <div class="t-open-quote">"</div>
-        <p class="t-text">Las clases de G.A.P. son adictivas. Belu tiene una energía que te arrastra, y los resultados físicos se ven en pocas semanas.</p>
-        <div class="t-author">
-          <div class="t-avatar" style="background:linear-gradient(135deg,#6BAFC0,#3A8A9A)">S</div>
-          <div><div class="t-name">Sofía R.</div><div class="t-meta">Clases G.A.P. · 3 meses</div></div>
-        </div>
-      </div>
-      <div class="t-card r" style="transition-delay:.16s">
-        <div class="t-stars"><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span></div>
-        <div class="t-open-quote">"</div>
-        <p class="t-text">Entreno desde casa con el plan online. Me lo armó para mi nivel y mi tiempo real. En 2 meses ya noto el cambio.</p>
-        <div class="t-author">
-          <div class="t-avatar" style="background:linear-gradient(135deg,#D4A843,#B8952A)">M</div>
-          <div><div class="t-name">Micaela T.</div><div class="t-meta">Plan online · 2 meses</div></div>
-        </div>
-      </div>
-      <div class="t-card r" style="transition-delay:.08s">
-        <div class="t-stars"><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span><span class="t-star">★</span></div>
-        <div class="t-open-quote">"</div>
-        <p class="t-text">Lo que más me sorprendió fue sentir que le importaba mi proceso de verdad. Los ajustes mensuales se sienten en el cuerpo y en la motivación.</p>
-        <div class="t-author">
-          <div class="t-avatar" style="background:linear-gradient(135deg,#9A6240,#6B3E1E)">R</div>
-          <div><div class="t-name">Romina G.</div><div class="t-meta">Plan online · 5 meses</div></div>
+      <div class="tc accent" data-r style="transition-delay:.1s">
+        <div class="tc-stars"><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span></div>
+        <div class="tc-q">"</div>
+        <p class="tc-text">Lo que más me sorprendió fue sentir que le importaba mi proceso de verdad. No es una rutina que mandás y te olvidás. Los ajustes mensuales se sienten en el cuerpo y en la motivación.</p>
+        <div class="tc-foot">
+          <div class="tc-av" style="background:linear-gradient(135deg,#9A6240,#5C3317)">R</div>
+          <div><div class="tc-name">Romina G.</div><div class="tc-meta">Plan online · 5 meses</div></div>
         </div>
       </div>
     </div>
-    <!-- PROGRESO -->
-    <div class="test-progress r">
-      <div class="test-progress-label">📈 Progreso promedio de alumnas</div>
-      <div class="progress-grid">
-        <div class="prog">
-          <div class="prog-header"><span class="prog-name">Constancia semanal</span><span class="prog-val">89%</span></div>
-          <div class="prog-track"><div class="prog-fill br" style="width:0" data-w="89%"></div></div>
+    <div class="test-row">
+      <div class="tc" data-r>
+        <div class="tc-stars"><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span></div>
+        <div class="tc-q">"</div>
+        <p class="tc-text">Las clases de G.A.P. son adictivas. Belu tiene una energía que te arrastra, y los resultados físicos se ven en pocas semanas.</p>
+        <div class="tc-foot">
+          <div class="tc-av" style="background:linear-gradient(135deg,#5B9EAD,#3A7F8E)">S</div>
+          <div><div class="tc-name">Sofía R.</div><div class="tc-meta">Clases G.A.P. · 3 meses</div></div>
         </div>
-        <div class="prog">
-          <div class="prog-header"><span class="prog-name">Satisfacción general</span><span class="prog-val">97%</span></div>
-          <div class="prog-track"><div class="prog-fill yl" style="width:0" data-w="97%"></div></div>
+      </div>
+      <div class="tc" data-r style="transition-delay:.1s">
+        <div class="tc-stars"><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span></div>
+        <div class="tc-q">"</div>
+        <p class="tc-text">Entreno desde casa con el plan online. Lo armó para mi nivel y mi tiempo real. En 2 meses ya noto el cambio.</p>
+        <div class="tc-foot">
+          <div class="tc-av" style="background:linear-gradient(135deg,#C99A2E,#A07A20)">M</div>
+          <div><div class="tc-name">Micaela T.</div><div class="tc-meta">Plan online · 2 meses</div></div>
         </div>
-        <div class="prog">
-          <div class="prog-header"><span class="prog-name">Resultados visibles</span><span class="prog-val">92%</span></div>
-          <div class="prog-track"><div class="prog-fill cl" style="width:0" data-w="92%"></div></div>
+      </div>
+      <div class="tc" data-r style="transition-delay:.2s">
+        <div class="tc-stars"><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span><span class="tc-star">★</span></div>
+        <div class="tc-q">"</div>
+        <p class="tc-text">Empecé sin experiencia y con miedo de hacerlo mal. Belén me explicó todo, me fue guiando de a poco y nunca me hizo sentir mal. Hoy entreno sin pensar.</p>
+        <div class="tc-foot">
+          <div class="tc-av" style="background:linear-gradient(135deg,#9A6240,#5C3317)">C</div>
+          <div><div class="tc-name">Carolina P.</div><div class="tc-meta">Plan online · 3 meses</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="test-prog" id="testProg">
+      <div class="prog-label">Resultados promedio de alumnas activas</div>
+      <div class="prog-summary">
+        <div>
+          <div class="prog-sum-n">+200<span>+</span></div>
+          <div class="prog-sum-l">Alumnas entrenadas en los últimos 2 años</div>
+        </div>
+      </div>
+      <div class="prog-bars">
+        <div class="prog-item">
+          <div class="prog-h"><span class="prog-nm">Constancia en el proceso</span><span class="prog-vl">89%</span></div>
+          <div class="prog-tr"><div class="prog-fi br" style="width:0" data-w="89%"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-h"><span class="prog-nm">Satisfacción con el seguimiento</span><span class="prog-vl">97%</span></div>
+          <div class="prog-tr"><div class="prog-fi yl" style="width:0" data-w="97%"></div></div>
+        </div>
+        <div class="prog-item">
+          <div class="prog-h"><span class="prog-nm">Resultados visibles en 8 semanas</span><span class="prog-vl">92%</span></div>
+          <div class="prog-tr"><div class="prog-fi cl" style="width:0" data-w="92%"></div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
+<div class="div"></div>
 
-<!-- CTA -->
-<section id="cta">
-  <div class="cta-orb1"></div>
-  <div class="cta-orb2"></div>
-  <div class="wrap">
-    <div class="cta-inner">
-      <div class="cta-left">
-        <div class="cta-eyebrow r">¿Qué esperás para empezar?</div>
-        <h2 class="cta-title r" style="transition-delay:.08s">Empezá hoy.<br><em>Sin excusas.</em></h2>
-        <p class="cta-sub r" style="transition-delay:.16s">No necesitás el momento perfecto. Solo un mensaje. Yo me encargo del plan, el seguimiento y la motivación.</p>
+<section id="faq">
+  <div class="W">
+    <div class="para-top">
+      <span class="sec-eyebrow" data-r>Preguntas frecuentes</span>
+      <h2 class="sec-h2" data-r style="transition-delay:.06s">Todo lo que<br><em>necesitás saber.</em></h2>
+    </div>
+    <div class="faq-g">
+      <div data-r>
+        <p class="faq-side-txt">Si tenés alguna pregunta que no está acá, escribime directamente y te respondo en el día.</p>
+        <a class="faq-side-cta" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20tengo%20una%20pregunta%20antes%20de%20empezar." target="_blank" rel="noopener">
+          Escribirle a Belén
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
       </div>
-      <div class="cta-right r" style="transition-delay:.08s">
-        <a class="btn-cta-main" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20vi%20tu%20web%20y%20quiero%20empezar%20a%20entrenar.%20¿Tenés%20lugar%3F%20👋" target="_blank">
+      <div class="faq-list" data-r style="transition-delay:.1s">
+        <div class="faq-item">
+          <div class="faq-q">¿Necesito tener experiencia previa para empezar?<div class="faq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div></div>
+          <p class="faq-a">No. El plan se diseña según tu nivel de partida, sea cual sea. He trabajado con alumnas que nunca habían entrenado en su vida y con las que llevan años. La evaluación inicial me permite entender exactamente desde dónde empezás.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">¿Puedo hacer el plan online si no tengo equipo en casa?<div class="faq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div></div>
+          <p class="faq-a">Sí. El plan online se adapta a lo que tenés: sin equipamiento, con mancuernas, con banda elástica, o directamente en el gym. Lo indicás en la evaluación inicial y lo tengo en cuenta para armar la rutina.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">¿Cada cuánto se actualiza la rutina?<div class="faq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div></div>
+          <p class="faq-a">En el plan online, la rutina se revisa y actualiza mensualmente en el check de progreso. Si antes de ese momento algo no está funcionando, me escribís y lo ajustamos. En el plan 1:1, los ajustes son semanales.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">¿Qué pasa si una semana no puedo entrenar?<div class="faq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div></div>
+          <p class="faq-a">Nada grave. La vida pasa y eso lo entiendo. Me avisás y retomamos sin drama. Mi objetivo es que el entrenamiento se adapte a tu vida real, no al revés. Lo importante es la constancia a largo plazo, no la perfección semana a semana.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">¿Cómo empiezo?<div class="faq-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div></div>
+          <p class="faq-a">Por WhatsApp, directamente. Me contás qué te interesa, te cuento cómo funciona y si hay lugar disponible. La primera consulta es completamente gratuita y sin compromiso.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="div"></div>
+
+<section id="cta">
+  <div class="cta-ga"></div><div class="cta-gb"></div>
+  <div class="W">
+    <div class="cta-inner">
+      <div>
+        <div class="cta-ey" data-r>¿Qué esperás para empezar?</div>
+        <h2 class="cta-h" data-r style="transition-delay:.08s">Empezá hoy.<br><em>Sin excusas.</em></h2>
+        <p class="cta-p" data-r style="transition-delay:.16s">No necesitás el momento perfecto. Solo necesitás el plan correcto y a alguien que te acompañe. El primer paso es un mensaje.</p>
+      </div>
+      <div class="cta-box" data-r style="transition-delay:.12s">
+        <a class="btn-cta" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20vi%20tu%20web%20y%20quiero%20empezar%20a%20entrenar.%20¿Tenés%20lugar%3F%20👋" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.519 5.856L.057 23.857a.75.75 0 00.918.981l6.297-1.647A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.75 9.75 0 01-4.96-1.356l-.353-.21-3.66.957.975-3.565-.228-.366A9.75 9.75 0 1112 21.75z"/></svg>
           Escribirle a Belén
         </a>
-        <p class="cta-note">Sin compromiso · Responde en el día</p>
+        <div class="cta-foot">Responde en el día · Primera consulta gratis</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div class="wrap">
-    <div class="footer-inner">
-      <div class="footer-brand-name"><em>Belén</em> Pelaez</div>
-      <nav class="footer-nav">
+  <div class="W">
+    <div class="foot-i">
+      <div class="foot-brand">Belén <span>Pelaez</span></div>
+      <nav class="foot-nav">
         <a href="#sobre">Sobre mí</a>
+        <a href="#proceso">Cómo funciona</a>
         <a href="#planes">Planes</a>
         <a href="#testimonios">Testimonios</a>
-        <a href="https://www.instagram.com/belunatural.fit" target="_blank">Instagram</a>
-        <a href="https://wa.me/5492281000000" target="_blank">WhatsApp</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://www.instagram.com/belunatural.fit" target="_blank" rel="noopener">Instagram</a>
       </nav>
-      <div class="footer-social">
-        <a href="https://www.instagram.com/belunatural.fit" target="_blank" aria-label="Instagram">
+      <div class="foot-soc">
+        <a href="https://www.instagram.com/belunatural.fit" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
         </a>
-        <a href="https://wa.me/5492281000000" target="_blank" aria-label="WhatsApp">
+        <a href="https://wa.me/5492281000000" target="_blank" rel="noopener" aria-label="WhatsApp">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.519 5.856L.057 23.857a.75.75 0 00.918.981l6.297-1.647A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.75 9.75 0 01-4.96-1.356l-.353-.21-3.66.957.975-3.565-.228-.366A9.75 9.75 0 1112 21.75z"/></svg>
         </a>
       </div>
     </div>
-    <div class="footer-copy">© 2025 Belén Pelaez. Todos los derechos reservados.</div>
+    <div class="foot-copy">© 2025 Belén Pelaez. Todos los derechos reservados.</div>
   </div>
 </footer>
 
-<!-- WA flotante -->
-<a class="wa" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20vi%20tu%20web%20y%20me%20interesa%20empezar%20a%20entrenar%20👋" target="_blank" aria-label="WhatsApp">
+<a class="wa" href="https://wa.me/5492281000000?text=Hola%20Belén%2C%20vi%20tu%20web%20y%20me%20interesa%20empezar%20a%20entrenar.%20👋" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.126.553 4.12 1.519 5.856L.057 23.857a.75.75 0 00.918.981l6.297-1.647A11.934 11.934 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.75 9.75 0 01-4.96-1.356l-.353-.21-3.66.957.975-3.565-.228-.366A9.75 9.75 0 1112 21.75z"/></svg>
 </a>
 
 <script>
-// NAV
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50), { passive:true });
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('stuck',scrollY>48),{passive:true});
 
-// Mobile menu
-const ham = document.getElementById('ham');
-const mob = document.getElementById('mobMenu');
-const mobClose = document.getElementById('mobClose');
-ham.addEventListener('click', () => mob.classList.add('open'));
-mobClose.addEventListener('click', () => mob.classList.remove('open'));
-document.querySelectorAll('.mob-l, .mob-overlay a').forEach(l => l.addEventListener('click', () => mob.classList.remove('open')));
+const ham=document.getElementById('ham'),mob=document.getElementById('mob'),mobX=document.getElementById('mobX');
+ham.addEventListener('click',()=>mob.classList.add('open'));
+mobX.addEventListener('click',()=>mob.classList.remove('open'));
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mob.classList.remove('open')));
 
-// Reveal
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.r, .rl, .rr, .rf').forEach(el => io.observe(el));
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+},{threshold:.1,rootMargin:'0px 0px -36px 0px'});
+document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
 
-// Progress bars
-const progIO = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.querySelectorAll('.prog-fill').forEach(f => { f.style.width = f.dataset.w; });
-      progIO.unobserve(e.target);
-    }
+const pio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.prog-fi').forEach(f=>{f.style.width=f.dataset.w});pio.unobserve(e.target)}});
+},{threshold:.5});
+const tp=document.getElementById('testProg');
+if(tp)pio.observe(tp);
+
+document.querySelectorAll('.faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+    if(!isOpen)item.classList.add('open');
   });
-}, { threshold: 0.5 });
-const tp = document.querySelector('.test-progress');
-if (tp) progIO.observe(tp);
+});
 
-// Testimonios nav
-const tGrid = document.getElementById('testGrid');
-const tcards = tGrid ? [...tGrid.querySelectorAll('.t-card')] : [];
-let hi = 0;
-function highlightCard(idx) {
-  tcards.forEach((c, i) => {
-    c.style.opacity = (i === idx) ? '1' : '0.45';
-    c.style.transition = 'opacity .4s, border-color .3s, transform .3s';
-  });
-  tcards[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
-  setTimeout(() => tcards.forEach(c => { c.style.opacity = '1'; }), 800);
-}
-document.getElementById('tNext')?.addEventListener('click', () => { hi = (hi + 1) % tcards.length; highlightCard(hi); });
-document.getElementById('tPrev')?.addEventListener('click', () => { hi = (hi - 1 + tcards.length) % tcards.length; highlightCard(hi); });
-
-// Nav active
-const sections = document.querySelectorAll('section[id]');
-const navLinks = document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll', () => {
-  let cur = '';
-  sections.forEach(s => { if (scrollY >= s.offsetTop - 140) cur = s.id; });
-  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-}, { passive: true });
+const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  secs.forEach(s=>{if(scrollY>=s.offsetTop-140)cur=s.id});
+  nls.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+},{passive:true});
 </script>
 </body>
 </html>
